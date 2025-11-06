@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>My Bio-data — Rekha Naduvinahalli</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js" defer></script>
+  <script src="script.js" defer></script>
+
+  <!-- Inline animation styles (you can move these into style.css) -->
+  <style>
+    /* small icon pulse on headings */
+    section h2 {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: transform 220ms ease;
+    }
+    section h2 .heading-icon {
+      display: inline-block;
+      transform-origin: center;
+      animation: subtleBounce 3000ms ease-in-out infinite;
+      opacity: 0.95;
+    }
+    @keyframes subtleBounce {
+      0% { transform: translateY(0); }
+      50% { transform: translateY(-3px); }
+      100% { transform: translateY(0); }
+    }
+
+    /* Staggered fade-up for list items */
+    .animate-list li {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    .animate-list.reveal li {
+      animation: fadeUp 420ms ease forwards;
+    }
+    /* delays for stagger effect */
+    .animate-list.reveal li:nth-child(1){ animation-delay: 0.06s; }
+    .animate-list.reveal li:nth-child(2){ animation-delay: 0.12s; }
+    .animate-list.reveal li:nth-child(3){ animation-delay: 0.18s; }
+    .animate-list.reveal li:nth-child(4){ animation-delay: 0.24s; }
+    .animate-list.reveal li:nth-child(5){ animation-delay: 0.30s; }
+    .animate-list.reveal li:nth-child(6){ animation-delay: 0.36s; }
+    @keyframes fadeUp {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* table row hover - softer lift */
+    .bio-table tr {
+      transition: transform 220ms ease, background 220ms ease, box-shadow 220ms ease;
+    }
+    .bio-table tr:hover {
+      transform: translateY(-4px);
+      background: #f2fbff;
+      box-shadow: 0 8px 18px rgba(0,0,0,0.06);
+    }
+
+    /* small entrance animation for the whole bio section */
+    .biodata {
+      will-change: transform, opacity;
+    }
+
+    /* small responsive tune */
+    @media (max-width:640px) {
+      .animate-list.reveal li:nth-child(1){ animation-delay: 0.04s; }
+      .animate-list.reveal li:nth-child(2){ animation-delay: 0.08s; }
+      .animate-list.reveal li:nth-child(3){ animation-delay: 0.12s; }
+      .animate-list.reveal li:nth-child(4){ animation-delay: 0.16s; }
+      .animate-list.reveal li:nth-child(5){ animation-delay: 0.20s; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header class="reveal-on-scroll header-animate">
+    <h1>📑 My Bio-data</h1>
+    <nav>
+      <a href="home.html">Home</a>
+      <a href="index.html">Resume</a>
+      <a href="biodata.html">Bio-data</a>
+    </nav>
+  </header>
+
+  <!-- Bio-data Section -->
+  <section class="biodata reveal-on-scroll">
+    <h2>👤 Personal Details <span class="heading-icon">✨</span></h2>
+    <table class="bio-table">
+      <tr><td><strong>Name:</strong></td><td>Rekha Naduvinahalli</td></tr>
+      <tr><td><strong>Date of Birth:</strong></td><td>06 July 2005</td></tr>
+      <tr><td><strong>Gender:</strong></td><td>Female</td></tr>
+      <tr><td><strong>Marital Status:</strong></td><td>Single</td></tr>
+      <tr><td><strong>Father’s Name:</strong></td><td>Mr. Mudakappa</td></tr>
+      <tr><td><strong>Mother’s Name:</strong></td><td>Mrs. Dyamavva</td></tr>
+      <tr><td><strong>Nationality:</strong></td><td>Indian</td></tr>
+      <tr><td><strong>Languages Known:</strong></td><td>English, Hindi, Kannada</td></tr>
+      <tr><td><strong>Blood Group:</strong></td><td>B+</td></tr>
+      <tr><td><strong>Religion:</strong></td><td>Hindu</td></tr>
+      <tr><td><strong>Address:</strong></td><td>Mudakappa S N, Haunshi, Haveri, Karnataka</td></tr>
+    </table>
+
+    <h2>🎨 Hobbies <span class="heading-icon">🎯</span></h2>
+    <ul class="hobbies animate-list">
+      <li>📚 Reading Books</li>
+      <li>🎶 Listening to Music</li>
+      <li>✈️ Travelling</li>
+      <li>🎨 Drawing</li>
+      <li>🏏 Playing Cricket</li>
+    </ul>
+
+    <h2>💪 Strengths <span class="heading-icon">💡</span></h2>
+    <ul class="strengths animate-list">
+      <li>Quick Learner</li>
+      <li>Hardworking</li>
+      <li>Adaptability</li>
+      <li>Team Player</li>
+    </ul>
+
+    <h2>⚠️ Weaknesses <span class="heading-icon">🔍</span></h2>
+    <ul class="weaknesses animate-list">
+      <li>Perfectionist</li>
+      <li>Sometimes Overthinking</li>
+    </ul>
+
+    <h2>📝 Declaration <span class="heading-icon">✍️</span></h2>
+    <p>I hereby declare that all the above information is true and correct to the best of my knowledge and belief.</p>
+    <p>
+      <strong>Place:</strong> Laxmeshwar<br />
+      <strong>Date:</strong> 14th September 2025
+    </p>
+  </section>
+
+  <!-- Footer -->
+  <footer class="reveal-on-scroll">
+    <p>&copy; 2025 Rekha Naduvinahalli | All Rights Reserved</p>
+  </footer>
+
+  <!-- small script to add "reveal" class to animate-list elements when visible
+       your script.js already uses IntersectionObserver to add .reveal to .reveal-on-scroll;
+       we also want list blocks to get .reveal class so stagger works -->
+  <script>
+    (function() {
+      // when the main reveal-on-scroll observer adds .reveal to elements, our existing script will handle the section.
+      // here we add a tiny observer specifically to add .reveal to animate-list once it enters view.
+      const lists = document.querySelectorAll('.animate-list');
+      if ('IntersectionObserver' in window) {
+        const obs = new IntersectionObserver((entries, observer) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('reveal');
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.12 });
+        lists.forEach(l => obs.observe(l));
+      } else {
+        // fallback
+        lists.forEach(l => l.classList.add('reveal'));
+      }
+    })();
+  </script>
+</body>
+</html>
